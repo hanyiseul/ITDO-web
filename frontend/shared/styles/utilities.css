@@ -1,0 +1,685 @@
+/* ========================================
+   Display
+======================================== */
+
+.block {
+  display: block;
+}
+
+.inlineBlock {
+  display: inline-block;
+}
+
+.inline {
+  display: inline;
+}
+
+.flex {
+  display: flex;
+}
+
+.inlineFlex {
+  display: inline-flex;
+}
+
+.grid {
+  display: grid;
+}
+
+.hidden {
+  display: none;
+}
+
+
+/* ========================================
+   Flex
+======================================== */
+
+.flexRow {
+  flex-direction: row;
+}
+
+.flexCol {
+  flex-direction: column;
+}
+
+.flexWrap {
+  flex-wrap: wrap;
+}
+
+.flexNoWrap {
+  flex-wrap: nowrap;
+}
+
+.itemsStart {
+  align-items: flex-start;
+}
+
+.itemsCenter {
+  align-items: center;
+}
+
+.itemsEnd {
+  align-items: flex-end;
+}
+
+.itemsStretch {
+  align-items: stretch;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyAround {
+  justify-content: space-around;
+}
+
+.flexCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ========================================
+   Gap
+======================================== */
+
+.gap2xs {
+  gap: var(--space2xs);
+}
+
+.gapXs {
+  gap: var(--spaceXs);
+}
+
+.gapSm {
+  gap: var(--spaceSm);
+}
+
+.gapMd {
+  gap: var(--spaceMd);
+}
+
+.gapLg {
+  gap: var(--spaceLg);
+}
+
+.gapXl {
+  gap: var(--spaceXl);
+}
+
+.gap2xl {
+  gap: var(--space2xl);
+}
+
+.gap3xl {
+  gap: var(--space3xl);
+}
+
+
+/* ========================================
+   Grid
+======================================== */
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* ========================================
+   Width & Height
+======================================== */
+
+.wFull {
+  width: 100%;
+}
+
+.wAuto {
+  width: auto;
+}
+
+.hFull {
+  height: 100%;
+}
+
+.hAuto {
+  height: auto;
+}
+
+.minW0 {
+  min-width: 0;
+}
+
+.minH0 {
+  min-height: 0;
+}
+
+.maxWFull {
+  max-width: 100%;
+}
+
+
+/* ========================================
+   Typography
+======================================== */
+
+/* Font Size */
+.text2xs {
+  font-size: var(--size2xs);
+}
+
+.textXs {
+  font-size: var(--sizeXs);
+}
+
+.textSm {
+  font-size: var(--sizeSm);
+}
+
+.textMd {
+  font-size: var(--sizeMd);
+}
+
+.textLg {
+  font-size: var(--sizeLg);
+}
+
+.textXl {
+  font-size: var(--sizeXl);
+}
+
+.text2xl {
+  font-size: var(--size2xl);
+}
+
+.text3xl {
+  font-size: var(--size3xl);
+}
+
+.text4xl {
+  font-size: var(--size4xl);
+}
+
+
+/* Font Weight */
+.fontNormal {
+  font-weight: var(--weightRegular);
+}
+
+.fontMedium {
+  font-weight: var(--weightMedium);
+}
+
+.fontSemibold {
+  font-weight: var(--weightSemibold);
+}
+
+.fontBold {
+  font-weight: var(--weightBold);
+}
+
+
+/* Line Height */
+.leadingSm {
+  line-height: var(--leadingSm);
+}
+
+.leadingMd {
+  line-height: var(--leadingMd);
+}
+
+.leadingLg {
+  line-height: var(--leadingLg);
+}
+
+
+/* Text Align */
+.textLeft {
+  text-align: left;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.textRight {
+  text-align: right;
+}
+
+
+/* Text Decoration */
+.underline {
+  text-decoration: underline;
+}
+
+.noUnderline {
+  text-decoration: none;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breakAll {
+  word-break: break-all;
+}
+
+
+/* ========================================
+   Text Color
+======================================== */
+
+/* Base */
+.textWhite { color: var(--white); }
+.textBlack { color: var(--neutral1000); }
+.textForeground { color: var(--text); }
+.textMuted { color: var(--textMuted); }
+
+/* Brand */
+.textPrimary { color: var(--accent); }
+.textprimaryLight { color: var(--accentSoft); }
+.textPrimaryHover { color: var(--accentHover); }
+.textPrimaryForeground { color: var(--onAccent); }
+
+/* Gray */
+.textGray50 { color: var(--neutral950); }
+.textGray100 { color: var(--neutral925); }
+.textGray200 { color: var(--neutral800); }
+.textGray300 { color: var(--neutral750); }
+.textGray400 { color: var(--neutral700); }
+.textGray500 { color: var(--neutral500); }
+.textGray600 { color: var(--neutral450); }
+.textGray700 { color: var(--neutral400); }
+.textGray800 { color: var(--neutral200); }
+.textGray900 { color: var(--neutral50); }
+
+/* Semantic */
+.textSecondary { color: var(--textBody); }
+.textAccent { color: var(--accent); }
+.textCard { color: var(--text); }
+.textPopover { color: var(--text); }
+
+/* Status */
+.textSuccess { color: var(--success); }
+.textSuccessForeground { color: var(--onSuccess); }
+
+.textDestructive { color: var(--danger); }
+.textDestructiveForeground { color: var(--onDanger); }
+
+.textWarning { color: var(--warning); }
+.textWarningForeground { color: var(--onWarning); }
+
+.textInfo { color: var(--info); }
+.textInfoForeground { color: var(--onInfo); }
+
+/* ========================================
+   Background Color
+======================================== */
+
+/* Base */
+.bgWhite { background-color: var(--white); }
+.bgBlack { background-color: var(--neutral1000); }
+.bgBackground { background-color: var(--bg); }
+.bgForeground { background-color: var(--text); }
+
+/* Brand */
+.bgPrimary { background-color: var(--accent); }
+.bgPrimaryHover { background-color: var(--accentHover); }
+.bgPrimaryLight { background-color: var(--accentSoft); }
+
+/* Gray */
+.bgGray50 { background-color: var(--neutral950); }
+.bgGray100 { background-color: var(--neutral925); }
+.bgGray200 { background-color: var(--neutral800); }
+.bgGray300 { background-color: var(--neutral750); }
+.bgGray400 { background-color: var(--neutral700); }
+.bgGray500 { background-color: var(--neutral500); }
+.bgGray600 { background-color: var(--neutral450); }
+.bgGray700 { background-color: var(--neutral400); }
+.bgGray800 { background-color: var(--neutral200); }
+.bgGray900 { background-color: var(--neutral50); }
+
+/* Semantic */
+.bgCard { background-color: var(--surface); }
+.bgPopover { background-color: var(--surface); }
+.bgSecondary { background-color: var(--surfaceInset); }
+.bgMuted { background-color: var(--bgRaised); }
+.bgAccent { background-color: var(--accentSoft); }
+.bgInput { background-color: var(--surfaceInput); }
+
+/* Status */
+.bgSuccess { background-color: var(--success); }
+.bgSuccessLight { background-color: var(--successSoft); }
+
+.bgDestructive { background-color: var(--danger); }
+.bgDestructiveLight { background-color: var(--dangerSoft); }
+
+.bgWarning { background-color: var(--warning); }
+.bgWarningLight { background-color: var(--warningSoft); }
+
+.bgInfo { background-color: var(--info); }
+.bgInfoLight { background-color: var(--infoSoft); }
+
+/* ========================================
+   Border Color
+======================================== */
+
+.borderTransparent { border-color: transparent; }
+.borderDefault { border-color: var(--border); }
+
+.borderPrimary { border-color: var(--accent); }
+
+.borderGray100 { border-color: var(--neutral925); }
+.borderGray200 { border-color: var(--neutral800); }
+.borderGray300 { border-color: var(--neutral750); }
+.borderGray400 { border-color: var(--neutral700); }
+
+.borderSuccess { border-color: var(--success); }
+.borderDestructive { border-color: var(--danger); }
+.borderWarning { border-color: var(--warning); }
+.borderInfo { border-color: var(--info); }
+
+
+/* ========================================
+   Margin
+======================================== */
+
+.m0 {
+  margin: 0;
+}
+
+.mtAuto {
+  margin-top: auto;
+}
+
+.mtSm {
+  margin-top: var(--spaceSm);
+}
+
+.mtMd {
+  margin-top: var(--spaceMd);
+}
+
+.mtLg {
+  margin-top: var(--spaceLg);
+}
+
+.mtXl {
+  margin-top: var(--spaceXl);
+}
+
+.mt2xl {
+  margin-top: var(--space2xl);
+}
+
+.mbSm {
+  margin-bottom: var(--spaceSm);
+}
+
+.mbMd {
+  margin-bottom: var(--spaceMd);
+}
+
+.mbLg {
+  margin-bottom: var(--spaceLg);
+}
+
+.mbXl {
+  margin-bottom: var(--spaceXl);
+}
+
+
+/* ========================================
+   Padding
+======================================== */
+
+.p0 {
+  padding: 0;
+}
+
+.pSm {
+  padding: var(--spaceSm);
+}
+
+.pMd {
+  padding: var(--spaceMd);
+}
+
+.pLg {
+  padding: var(--spaceLg);
+}
+
+.pXl {
+  padding: var(--spaceXl);
+}
+
+.p2xl {
+  padding: var(--space2xl);
+}
+
+.pxSm {
+  padding-inline: var(--spaceSm);
+}
+
+.pxMd {
+  padding-inline: var(--spaceMd);
+}
+
+.pxLg {
+  padding-inline: var(--spaceLg);
+}
+
+.pySm {
+  padding-block: var(--spaceSm);
+}
+
+.pyMd {
+  padding-block: var(--spaceMd);
+}
+
+.pyLg {
+  padding-block: var(--spaceLg);
+}
+
+
+/* ========================================
+   Border
+======================================== */
+
+.border {
+  border: 1px solid var(--border);
+}
+
+.border0 {
+  border: 0;
+}
+
+.borderTop {
+  border-top: 1px solid var(--border);
+}
+
+.borderBottom {
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* ========================================
+   Border Radius
+======================================== */
+
+.roundedXs {
+  border-radius: var(--radiusXs);
+}
+
+.roundedSm {
+  border-radius: var(--radiusSm);
+}
+
+.roundedMd {
+  border-radius: var(--radiusMd);
+}
+
+.roundedLg {
+  border-radius: var(--radiusLg);
+}
+
+.roundedXl {
+  border-radius: var(--radiusXl);
+}
+
+.rounded2xl {
+  border-radius: var(--radius2xl);
+}
+
+.roundedFull {
+  border-radius: var(--radiusFull);
+}
+
+
+/* ========================================
+   Shadow
+======================================== */
+
+.shadowSm {
+  box-shadow: var(--shadowSm);
+}
+
+.shadowMd {
+  box-shadow: var(--shadowMd);
+}
+
+.shadowLg {
+  box-shadow: var(--shadowLg);
+}
+
+.shadowXl {
+  box-shadow: var(--shadowXl);
+}
+
+
+/* ========================================
+   Position
+======================================== */
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.sticky {
+  position: sticky;
+}
+
+
+/* ========================================
+   Overflow
+======================================== */
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.overflowXAuto {
+  overflow-x: auto;
+}
+
+.overflowYAuto {
+  overflow-y: auto;
+}
+
+
+/* ========================================
+   Opacity
+======================================== */
+
+.opacity0 {
+  opacity: 0;
+}
+
+.opacity50 {
+  opacity: 0.5;
+}
+
+.opacity100 {
+  opacity: 1;
+}
+
+
+/* ========================================
+   Cursor
+======================================== */
+
+.cursorPointer {
+  cursor: pointer;
+}
+
+.cursorNotAllowed {
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   Transition
+======================================== */
+
+.transition {
+  transition: all var(--transition);
+}
+
+.transitionFast {
+  transition: all var(--transitionFast);
+}
+
+.transitionSlow {
+  transition: all var(--transitionSlow);
+}
+
+
+/* Accessibility: visually hidden content */
+.blind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  border: 0;
+}
