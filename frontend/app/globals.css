@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "../shared/styles/index.css";
+
+:root {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--fontBody);
+  --font-mono: var(--fontMono);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-muted: var(--textMuted);
+  --color-border: var(--border);
+  --font-display: var(--fontDisplay);
+  --font-sans: var(--fontBody);
+  --font-mono: var(--fontMono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fontBody);
+}
