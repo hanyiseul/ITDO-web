@@ -1,0 +1,12 @@
+.input {
+  height: 40px;
+  padding: var(--spaceMd);
+  font-size: var(--sizeSm);
+  border: 1px solid var(--neutral800);
+  border-radius: var(--radiusXl);
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+.input::placeholder {
+  color: var(--neutral500);
+}

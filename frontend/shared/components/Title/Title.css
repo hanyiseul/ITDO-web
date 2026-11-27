@@ -1,0 +1,15 @@
+.titleWrap .title {
+  font-size: var(--size2xl);
+  font-weight: var(--weightBold);
+  line-height: var(--leadingMd);
+  letter-spacing: -0.6px;
+}
+.titleWrap .title + .titleWrap .desc {
+  margin-top: var(--spaceXs);
+}
+.titleWrap .desc {
+  color: var(--neutral500);
+  font-size: var(--sizeSm);
+  font-weight: var(--weightRegular);
+  line-height: var(--leadingMd);
+}

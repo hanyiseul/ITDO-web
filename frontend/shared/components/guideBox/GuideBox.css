@@ -1,0 +1,102 @@
+.guideBox {
+  margin-top: var(--space2xl);
+  border: 1px solid var(--neutral800);
+  border-radius: var(--radiusXl);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.guideBox .boxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spaceMd) var(--space2xl);
+  background: var(--bgRaised);
+}
+
+.guideBox .boxHeader .boxTitle {
+  font-size: var(--sizeSm);
+  font-weight: var(--weightSemibold);
+}
+
+.guideBox .boxHeader .boxDesc {
+  color: var(--neutral500);
+  font-size: var(--sizeXs);
+}
+
+.guideBox .boxHeader button {
+  color: var(--neutral500);
+  font-size: var(--sizeXs);
+}
+
+.guideBox .sample {
+  display: flex;
+  /* align-items: center; */
+  gap: var(--spaceMd);
+  flex-wrap: wrap;
+  padding: var(--space2xl);
+  border-top: 1px solid var(--neutral800);
+}
+.guideBox .sample .typeList {
+  width: calc(100% + 48px);
+  margin: -24px;
+}
+.guideBox .sample .typeList li {
+  width: 100%;
+  display: flex;
+  align-items: center;    
+  justify-content: space-around;
+  gap: var(--spaceLg);
+  padding: var(--spaceLg) var(--spaceXl);
+}
+.guideBox .sample .typeList li + li {
+  border-top: 1px solid var(--neutral800);
+}
+.guideBox .sample .typeList .typeTitle {
+  width: 100px;
+  flex: 0 0 auto;
+  font-size: var(--sizeSm);
+  font-weight: var(--weightSemibold);
+}
+.guideBox .sample .typeList .titleDesc {
+  color: var(--neutral500);
+  font-size: var(--size2xs);
+  font-weight: var(--weightRegular);
+
+}
+.guideBox .sample .typeList .typeDesc {
+  width: 100%;
+  font-size: var(--size2xs);
+}
+.guideBox .sample .typeList .typeInfo {
+  flex: 0 0 auto;
+  color: var(--neutral500);
+  font-size: var(--size2xs);
+  font-weight: var(--weightRegular);
+}
+.guideBox .code {
+  max-height: 0;
+  padding: 0 var(--space2xl);
+  opacity: 0;
+  overflow: hidden;
+  border-top: 1px solid transparent;
+
+  transition:
+    max-height 300ms ease-in-out,
+    padding 300ms ease-in-out,
+    opacity 200ms ease-in-out,
+    border-color 200ms ease-in-out;
+}
+
+.guideBox.isOpen .code.codeOpen {
+  max-height: 2000px;
+  padding: var(--space2xl);
+  border-top-color: var(--neutral800);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideBox .code {
+    transition: none;
+  }
+}

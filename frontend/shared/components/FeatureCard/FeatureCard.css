@@ -1,0 +1,52 @@
+.cardList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--spaceMd);
+}
+.cardList.columns2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.featureCard .icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--accentSoft);
+  border-radius: var(--radiusXl);
+}
+.featureCard .icon img{
+  width: 20px;
+  height: 20px;
+}
+.featureCard .cardTitle {
+  margin-top: var(--spaceLg);
+  font-size: var(--sizeMd);
+  font-weight: var(--weightSemibold);
+  line-height: var(--leadingMd);
+}
+.featureCard .desc {
+  display: block;
+  margin-top: var(--space2xs);
+  color: var(--neutral500);
+  font-size: var(--size2xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.featureCard .linkText {
+  display: block;
+  margin-top: var(--spaceMd);
+  color: var(--accent);
+  font-size: var(--sizeXs);
+  font-weight: var(--weightSemibold);
+}
+.featureCard .linkText:after {
+  content: "";
+  display: inline-block;
+  margin-left: var(--space2xs);
+  width: 14px;
+  height: 14px;
+  background: url("/icons/icon_arrow_blue.png") no-repeat center / 14px 14px;
+  vertical-align: top;
+}

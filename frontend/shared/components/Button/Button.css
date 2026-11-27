@@ -1,0 +1,115 @@
+.button {    
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px var(--spaceXl);
+  font-size: var(--sizeMd);
+  font-weight: var(--weightSemibold);
+  line-height: var(--leadingMd);
+  border: 1px solid var(--accent);
+  border-radius: var(--radiusXl);
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+.buttonContent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spaceSm);
+}
+
+/* variants */
+.button.btn-primary {
+  color: var(--onAccent);
+  background-color: var(--accent);
+}
+.button.btn-primary:not(:disabled):hover {
+  background-color: var(--accentHover);
+}
+.button.btn-secondary {
+  color: var(--neutral400);
+  border-color: var(--surfaceInset);
+  background-color: var(--surfaceInset);
+}
+.button.btn-secondary:not(:disabled):hover {
+  border-color: var(--neutral800);
+  background-color: var(--neutral800);
+}
+.button.btn-ghost {
+  color: var(--neutral50);
+  border-color: transparent;
+  background-color: transparent;
+}
+.button.btn-ghost:not(:disabled):hover {
+  color: var(--accent);
+  border-color: transparent;
+  background-color: transparent;
+}
+.button.btn-outline {
+  color: var(--neutral50);
+  border-color: var(--neutral800);
+  background-color: var(--surface);
+}
+.button.btn-outline:not(:disabled):hover {
+  color: var(--neutral50);
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+.button.btn-danger {
+  color: var(--onDanger);
+  border-color: var(--danger);
+  background-color: var(--danger);
+}
+.button.btn-danger:not(:disabled):hover {
+  color: var(--onDanger);
+  border-color: var(--dangerHover);
+  background-color: var(--dangerHover);
+}
+
+/* size */
+.button.btn-sm {
+  padding: 7px var(--spaceMd);
+  font-size: var(--sizeXs);
+  line-height: var(--leadingSm);
+}
+.button.btn-lg {
+  padding: 11px var(--space3xl);
+  font-size: var(--sizeMd);
+}
+
+/* icon */
+.button .btnImg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+.button.btnIcon {
+  width: 40px;
+  height: 40px;
+  padding: var(--spaceMd);
+}
+
+/* loading */
+.buttonContent.loading {
+  visibility: hidden;
+}
+.btnSpinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: btnSpin 0.7s linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}

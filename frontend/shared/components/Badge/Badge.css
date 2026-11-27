@@ -1,0 +1,13 @@
+.badge {
+  display: inline-block;
+  margin-bottom: var(--spaceLg);
+  padding: var(--space2xs) var(--spaceMd) 2px;
+  border-radius: var(--radiusFull);
+  font-size: var(--size2xs);
+  font-weight: var(--weightSemibold);
+  line-height: 1;
+}
+.badge.badge_white {
+  background-color: var(--surface);
+  color: var(--accent);
+}
