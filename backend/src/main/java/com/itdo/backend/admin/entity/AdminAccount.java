@@ -1,11 +1,16 @@
 package com.itdo.backend.admin.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 
 import java.time.LocalDateTime;
 
+@Getter
+@NoArgsConstructor(access= AccessLevel.PROTECTED)
 @Entity
 @Table(name = "admin_accounts")
 public class AdminAccount {
@@ -102,8 +107,6 @@ public class AdminAccount {
     )
     private LocalDateTime updatedAt;
 
-    protected AdminAccount() {}
-
     public AdminAccount(
             String username,
             String encodedPassword,
@@ -116,46 +119,6 @@ public class AdminAccount {
         this.email = email;
         this.role = AdminRole.ADMIN;
         this.status = AdminStatus.PENDING;
-    }
-
-    public Long getId() {
-        return id;
-    }
-    public String getUsername() {
-        return username;
-    }
-    public String getPassword() {
-        return password;
-    }
-    public String getName() {
-        return name;
-    }
-    public String getEmail() {
-        return email;
-    }
-    public AdminRole getRole() {
-        return role;
-    }
-    public AdminStatus getStatus() {
-        return status;
-    }
-    public Byte getMasterSlot() {
-        return masterSlot;
-    }
-    public Long getProcessedBy() {
-        return processedBy;
-    }
-    public LocalDateTime getProcessedAt() {
-        return processedAt;
-    }
-    public String getRejectionReason() {
-        return rejectionReason;
-    }
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
     }
 }
 
