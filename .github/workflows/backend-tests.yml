@@ -1,0 +1,53 @@
+name: Backend tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend tests
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: itdo
+          MYSQL_USER: itdo
+          MYSQL_PASSWORD: itdo1234
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: 저장소 코드 가져오기
+        uses: actions/checkout@v7
+
+      - name: Java 21 준비
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Gradle 준비
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: 백엔드 테스트 실행
+        working-directory: backend
+        run: ./gradlew test
+        env:
+          ITDO_DB_URL: jdbc:mysql://127.0.0.1:3306/itdo
+          ITDO_DB_USERNAME: itdo
+          ITDO_DB_PASSWORD: itdo1234
+          ITDO_CORS_ORIGINS: http://localhost:3000
