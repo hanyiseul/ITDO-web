@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v1.1 |
+| 문서 버전 | v1.2 |
 | 대상 | Frontend(Next.js) · Backend(Spring Boot) 공통 |
 | Base URL | `https://{api-host}` (로컬: `http://localhost:8080`) |
 | 총 API 수 | **24개** (v1.0 출시 범위 19 · 후속 5) |
@@ -13,6 +13,7 @@
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v1.2 | 2026-12-21 | 기획 변경에 따라 문의 접수 API 수정 |
 | v1.1 | 2026-12-17 | 인증을 쿠키 기반 JWT로 확정, 토큰 재발급(#8) 추가 및 번호 재정렬. 예산 자유 입력, 개인정보 보유 1년, CORS 허용 Origin, 메일 발송 방식 반영 |
 | v1.0 | 2026-12-17 | 최초 작성 |
 
@@ -282,13 +283,13 @@ URL에 버전을 두지 않습니다(현재 v1). 하위 호환이 깨지는 변�
 | `company` | String | N | ≤100 | 회사 / 브랜드 |
 | `phone` | String | Y | `^[0-9-]{9,20}$` | 연락처 |
 | `email` | String | Y | Email, ≤255 | 이메일 |
-| `services` | ServiceType[] | Y | size ≥ 1, 중복 불가 | 필요한 서비스 |
-| `budget` | String | N | ≤100 | 예산 (자유 입력, 예: "3,000만 원 내외"). 시안의 구간 라디오 대신 텍스트 입력 |
+| `services` | ServiceType[] | N | 중복 불가 | 필요한 서비스. 화면의 `svc` 체크박스에서 선택한 항목. 미선택 가능 |
+| `budget` | String | N | ≤100 | 화면의 예산 라디오에서 고른 항목. 기본값은 `미정`; 실제 예산 구간명은 기획에서 확정한 뒤 반영 |
 | `schedule` | Schedule | N | | 희망 오픈 시기 |
 | `message` | String | N | ≤5000 | 프로젝트 내용 |
 | `referenceUrl` | String | N | URL(http/https), ≤500 | 참고 사이트 |
 | `privacyAgreed` | Boolean | Y | `true` | 개인정보 수집·이용 동의 |
-| `website` | String | N | — | Honeypot. 화면에 노출하지 않음 (§2.7) |
+| `website` | String | N | — | 선택형 봇 방지 입력. 화면에는 보이지 않고 DB에 저장하지 않음 (§2.7) |
 
 ```json
 {
@@ -297,13 +298,31 @@ URL에 버전을 두지 않습니다(현재 v1). 하위 호환이 깨지는 변�
   "phone": "010-1234-5678",
   "email": "hong@example.com",
   "services": ["WEBSITE", "MAINTENANCE"],
-  "budget": "3,000만 원 내외",
-  "schedule": "ONE_TO_THREE_MONTHS",
+  "budget": "미정",
+  "schedule": "WITHIN_1_MONTH",
   "message": "회사 홈페이지 리뉴얼 문의드립니다.",
   "referenceUrl": "https://example.com",
   "privacyAgreed": true
 }
 ```
+
+**화면 필드 매핑**
+
+| 화면 입력 이름과 값 | API 요청 필드와 값 |
+|---|---|
+| `svc=웹사이트 구축` | `services=WEBSITE` |
+| `svc=웹 서비스 개발` | `services=WEB_SERVICE` |
+| `svc=인프라 · DevOps` | `services=DEVOPS` |
+| `svc=유지보수 · 운영` | `services=MAINTENANCE` |
+| `svc=아직 모르겠어요` | `services=UNDECIDED` |
+| `budget` | `budget`에 선택한 라디오 값. 구간 라벨은 기획 자리표시자를 확정한 뒤 반영 |
+| `when=1개월 이내` | `schedule=WITHIN_1_MONTH` |
+| `when=1–3개월` | `schedule=ONE_TO_THREE_MONTHS` |
+| `when=3개월 이후` | `schedule=AFTER_3_MONTHS` |
+| `when=미정` | `schedule=UNDECIDED` |
+| `ref` | `referenceUrl` |
+| `agree` | `privacyAgreed=true` |
+| `file` | multipart의 `file` 파트 |
 
 **Response** `201 CREATED`
 
@@ -607,8 +626,8 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
   "phone": "010-1234-5678",
   "email": "hong@example.com",
   "services": ["WEBSITE", "MAINTENANCE"],
-  "budget": "3,000만 원 내외",
-  "schedule": "ONE_TO_THREE_MONTHS",
+  "budget": "미정",
+  "schedule": "WITHIN_1_MONTH",
   "message": "회사 홈페이지 리뉴얼 문의드립니다.",
   "referenceUrl": "https://example.com",
   "attachment": { "originalName": "RFP.pdf", "size": 204800 },
@@ -798,7 +817,7 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
 | `portfolios` | 신규 | title, category, description, thumbnail_path, link_url, visible, featured, sort_order, created_at, updated_at |
 
 - `privacy_agreed_at`: 동의 여부 대신 동의 시각을 저장(증빙 목적).
-- `budget`: VARCHAR(100), 자유 입력.
+- `budget`: VARCHAR(100), 화면에서 선택한 예산 항목 문자열.
 - `created_at`에 인덱스 (보유 기간 배치 조회용).
 
 ## 10. 결정 사항
@@ -807,7 +826,7 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
 |---:|---|---|---|
 | 1 | 인증 방식 | 쿠키 기반 JWT (Access 30분 + Refresh 14일, Rotation) | §2.6, #6–#9 |
 | 2 | 배포 구성 | 사용자·관리자·API 분리, 같은 도메인의 서브도메인. CORS는 사용자·관리자 URL만 허용 | §2.6 |
-| 3 | 예산 | 구간 선택 대신 자유 입력 | #1, §9 |
+| 3 | 예산 | 문의 화면에서 라디오 항목 하나 선택. 실제 예산 구간명은 기획 자리표시자를 확정한 뒤 반영 | #1, §9 |
 | 4 | 개인정보 보유 기간 | 접수일로부터 1년, 일일 배치로 파기 | §2.7 |
 | 5 | 메일 발송 | Spring Mail + SMTP, 비동기·커밋 후 발송 | §2.7.1 |
 
