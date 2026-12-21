@@ -1,24 +1,30 @@
+// 프로젝트에 사용하는 Gradle 플러그인
 plugins {
     id 'java'
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
+// 프로젝트 기본 정보
 group = 'com.itdo'
 version = '0.0.1-SNAPSHOT'
 description = 'backend'
 
+// 사용할 Java 버전
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
+// 라이브러리를 내려받을 저장소
 repositories {
     mavenCentral()
 }
 
+// 프로젝트에서 사용하는 라이브러리
 dependencies {
+    // 애플리케이션 기능
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -26,9 +32,13 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.flywaydb:flyway-mysql'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
+
+    // 컴파일과 실행에 필요한 라이브러리
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'com.mysql:mysql-connector-j'
     annotationProcessor 'org.projectlombok:lombok'
+
+    // 테스트에 필요한 라이브러리
     testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testCompileOnly 'org.projectlombok:lombok'
@@ -36,6 +46,31 @@ dependencies {
     testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
+// 통합 테스트 파일 이름 기준
+def integrationTestPatterns = [
+    '**/*IntegrationTest.class',
+    '**/BackendApplicationTests.class'
+]
+
+// 전체 테스트 실행
 tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// 단위 테스트 실행
+tasks.register('unitTest', Test) {
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    exclude integrationTestPatterns
+    useJUnitPlatform()
+}
+
+// 통합 테스트 실행
+tasks.register('integrationTest', Test) {
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include integrationTestPatterns
     useJUnitPlatform()
 }
