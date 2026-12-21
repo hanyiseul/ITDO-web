@@ -5,6 +5,8 @@ import com.itdo.backend.admin.entity.AdminAccount;
 import com.itdo.backend.admin.entity.AdminRole;
 import com.itdo.backend.admin.entity.AdminStatus;
 import com.itdo.backend.admin.repository.AdminAccountRepository;
+import com.itdo.backend.global.exception.BusinessException;
+import com.itdo.backend.global.exception.ErrorCode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -15,9 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class AdminAccountServiceTest {
@@ -31,6 +33,7 @@ public class AdminAccountServiceTest {
     @InjectMocks
     private AdminAccountService adminAccountService;
 
+    // 가입 성공 테스트
     @Test
     void registerReturnsId() {
         AdminAccountCreateRequest request = new AdminAccountCreateRequest();
@@ -84,5 +87,31 @@ public class AdminAccountServiceTest {
         assertEquals(AdminRole.ADMIN, submittedAccount.getRole());
         assertEquals(AdminStatus.PENDING, submittedAccount.getStatus());
 
+    }
+
+    // 중복 아이디 테스트
+    @Test
+    void registerRejectDuplicateUsername() {
+        AdminAccountCreateRequest request = new AdminAccountCreateRequest();
+        ReflectionTestUtils.setField(request, "username", "test-admin");
+
+        // 중복 아이디 응답 설정
+        when(adminAccountRepository.existsByUsername("test-admin"))
+                .thenReturn(true);
+
+        // 중복 아이디 오류 발생 확인
+        BusinessException exception = assertThrows(
+                BusinessException.class,
+                () -> adminAccountService.register(request)
+        );
+
+        // 발생한 예외 오류 코드 확인
+        assertEquals(ErrorCode.DUPLICATE_USERNAME, exception.getErrorCode());
+
+        verify(passwordEncoder, never()).encode(any());
+
+        // 중복 아이디시 호출 막음
+        verify(adminAccountRepository, never())
+                .saveAndFlush(any(AdminAccount.class));
     }
 }
