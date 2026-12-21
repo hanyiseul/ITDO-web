@@ -279,12 +279,12 @@ URL에 버전을 두지 않습니다(현재 v1). 하위 호환이 깨지는 변�
 
 | Field | Type | Required | Constraint | Description |
 |---|---|:---:|---|---|
-| `name` | String | Y | 1–50 | 이름 |
-| `company` | String | N | ≤100 | 회사 / 브랜드 |
+| `name` | String | Y | 1–255 | 이름 |
+| `company` | String | N | ≤255 | 회사 / 브랜드 |
 | `phone` | String | Y | `^[0-9-]{9,20}$` | 연락처 |
 | `email` | String | Y | Email, ≤255 | 이메일 |
 | `services` | ServiceType[] | N | 중복 불가 | 필요한 서비스. 화면의 `svc` 체크박스에서 선택한 항목. 미선택 가능 |
-| `budget` | String | N | ≤100 | 화면의 예산 라디오에서 고른 항목. 기본값은 `미정`; 실제 예산 구간명은 기획에서 확정한 뒤 반영 |
+| `budget` | String | N | ≤255 | 현재 화면에서는 숨김. 요청에서 생략 가능하며, 다시 공개할 때 선택 항목을 전달 |
 | `schedule` | Schedule | N | | 희망 오픈 시기 |
 | `message` | String | N | ≤5000 | 프로젝트 내용 |
 | `referenceUrl` | String | N | URL(http/https), ≤500 | 참고 사이트 |
@@ -298,7 +298,7 @@ URL에 버전을 두지 않습니다(현재 v1). 하위 호환이 깨지는 변�
   "phone": "010-1234-5678",
   "email": "hong@example.com",
   "services": ["WEBSITE", "MAINTENANCE"],
-  "budget": "미정",
+
   "schedule": "WITHIN_1_MONTH",
   "message": "회사 홈페이지 리뉴얼 문의드립니다.",
   "referenceUrl": "https://example.com",
@@ -315,7 +315,7 @@ URL에 버전을 두지 않습니다(현재 v1). 하위 호환이 깨지는 변�
 | `svc=인프라 · DevOps` | `services=DEVOPS` |
 | `svc=유지보수 · 운영` | `services=MAINTENANCE` |
 | `svc=아직 모르겠어요` | `services=UNDECIDED` |
-| `budget` | `budget`에 선택한 라디오 값. 구간 라벨은 기획 자리표시자를 확정한 뒤 반영 |
+| `budget` | 현재 화면에서는 숨김. 공개할 때 선택한 예산 항목을 전달 |
 | `when=1개월 이내` | `schedule=WITHIN_1_MONTH` |
 | `when=1–3개월` | `schedule=ONE_TO_THREE_MONTHS` |
 | `when=3개월 이후` | `schedule=AFTER_3_MONTHS` |
@@ -626,7 +626,7 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
   "phone": "010-1234-5678",
   "email": "hong@example.com",
   "services": ["WEBSITE", "MAINTENANCE"],
-  "budget": "미정",
+  "budget": null,
   "schedule": "WITHIN_1_MONTH",
   "message": "회사 홈페이지 리뉴얼 문의드립니다.",
   "referenceUrl": "https://example.com",
@@ -817,7 +817,7 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
 | `portfolios` | 신규 | title, category, description, thumbnail_path, link_url, visible, featured, sort_order, created_at, updated_at |
 
 - `privacy_agreed_at`: 동의 여부 대신 동의 시각을 저장(증빙 목적).
-- `budget`: VARCHAR(100), 화면에서 선택한 예산 항목 문자열.
+- `budget`: VARCHAR(255), nullable. 예산 선택을 다시 공개할 때 선택한 항목을 저장.
 - `created_at`에 인덱스 (보유 기간 배치 조회용).
 
 ## 10. 결정 사항
@@ -826,7 +826,7 @@ Frontend는 관리자 영역 진입 시 호출합니다. `TOKEN_EXPIRED`면 #8 �
 |---:|---|---|---|
 | 1 | 인증 방식 | 쿠키 기반 JWT (Access 30분 + Refresh 14일, Rotation) | §2.6, #6–#9 |
 | 2 | 배포 구성 | 사용자·관리자·API 분리, 같은 도메인의 서브도메인. CORS는 사용자·관리자 URL만 허용 | §2.6 |
-| 3 | 예산 | 문의 화면에서 라디오 항목 하나 선택. 실제 예산 구간명은 기획 자리표시자를 확정한 뒤 반영 | #1, §9 |
+| 3 | 예산 | 현재 숨김. DB 칼럼은 nullable로 유지하고, 선택 항목 확정 후 화면에 공개 | #1, §9 |
 | 4 | 개인정보 보유 기간 | 접수일로부터 1년, 일일 배치로 파기 | §2.7 |
 | 5 | 메일 발송 | Spring Mail + SMTP, 비동기·커밋 후 발송 | §2.7.1 |
 
