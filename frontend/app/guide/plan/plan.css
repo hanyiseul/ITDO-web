@@ -1,0 +1,55 @@
+.planList {
+  margin-top: var(--space32);
+  overflow-x: auto;
+}
+.planCount {
+  margin-bottom: var(--space16);
+  color: var(--colorTextBody);
+  font-size: var(--size18);
+}
+.planList table {
+  width: 100%;
+  border: 1px solid var(--colorBorder);
+  border-collapse: collapse;
+  text-align: left;
+}
+.planList th,
+.planList td {
+  height: 52px;
+  padding: var(--space10) var(--space12);
+  border-bottom: 1px solid var(--colorBorder);
+  font-size: var(--size16);
+  white-space: nowrap;
+}
+.planList thead th {
+  color: var(--colorTextMuted);
+  background: var(--colorSurface);
+  font-weight: var(--weightMedium);
+}
+.planList tbody th {
+  font-size: var(--size17);
+  font-weight: var(--weightSemibold);
+}
+.planList tbody tr:hover {
+  background: var(--colorBgRaised);
+}
+.planList td {
+  color: var(--colorTextBody);
+}
+.planList td:last-child {
+  min-width: 150px;
+  white-space: normal;
+}
+.planList td.planDone {
+  color: var(--colorSuccess);
+}
+.planList td.planFix {
+  color: var(--colorWarning);
+}
+.planList td.planUndecided {
+  color: var(--colorTextSubtle);
+}
+.planList a {
+  color: var(--colorAccent);
+  text-decoration: underline;
+}
