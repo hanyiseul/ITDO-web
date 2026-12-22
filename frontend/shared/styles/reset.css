@@ -41,6 +41,11 @@ b {
   font-weight: 700;
 }
 
+code,
+pre {
+  font-family: var(--fontMono);
+}
+
 /* list */
 ul,
 ol {
@@ -92,6 +97,10 @@ select:focus-visible,
 button:focus-visible,
 a:focus-visible {
   border: 1px solid var(--borderFocus);
+}
+
+fieldset {
+  border: none;
 }
 
 textarea {
