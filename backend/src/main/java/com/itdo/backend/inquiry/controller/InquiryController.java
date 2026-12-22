@@ -5,6 +5,9 @@ import com.itdo.backend.global.response.SuccessCode;
 import com.itdo.backend.inquiry.dto.InquiryCreateRequest;
 import com.itdo.backend.inquiry.service.InquiryService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -46,6 +49,14 @@ public class InquiryController {
     @PostMapping(value = "/inquiries", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiResponse<Long>> inquiry(
             @Valid
+            @Parameter(
+                    description = "문의 내용 JSON",
+                    required = true,
+                    content = @Content(
+                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            schema = @Schema(implementation = InquiryCreateRequest.class)
+                    )
+            )
             @RequestPart("request")
             InquiryCreateRequest request,
             @RequestPart(value="file", required=false)
