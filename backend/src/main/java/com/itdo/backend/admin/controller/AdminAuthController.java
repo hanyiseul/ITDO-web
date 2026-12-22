@@ -22,11 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminAuthController {
     private final AdminAccountService adminAccountService;
 
+    // swagger
     @Operation(
             summary = "관리자 가입 신청",
             description = "새 관리자 계정을 승인 대기 상태로 신청합니다."
     )
-    // 문서에 정의된 성공과 대표 오류 응답을 보여줘요.
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(
                     responseCode = "201",
