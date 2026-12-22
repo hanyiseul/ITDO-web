@@ -1,0 +1,25 @@
+.colorBox {
+  width: calc(100% / 4 - 12px);
+  min-width: 210px;
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusLg);
+  overflow: hidden;
+}
+.colorBox .color {
+  width: 100%;
+  height: 80px;
+  border-bottom: 1px solid var(--colorBorder);
+}
+.colorBox .colorDesc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space6);
+  padding: var(--space16);
+}
+.colorBox .colorDesc strong {
+  font-size: var(--size16);
+}
+.colorBox .colorDesc span {
+  color: var(--colorTextMuted);
+  font-size: var(--size15);
+}

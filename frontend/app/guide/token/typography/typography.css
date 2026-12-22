@@ -1,0 +1,39 @@
+.typographyBox {
+  flex: 1 1 240px;
+  padding: var(--space20);
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusLg);
+}
+.typographyTitle {
+  margin-bottom: var(--space12);
+  font-size: var(--size40);
+  font-weight: var(--weightMedium);
+}
+.typographyDesc {
+  font-size: var(--size18);
+  font-weight: var(--weightSemibold);
+}
+.typographyInfo {
+  color: var(--colorTextMuted);
+  font-size: var(--size15);
+}
+.typeFont {
+  width: 130px;
+}
+.typeFontName {
+  color: var(--colorText);
+  font-size: var(--size16);
+}
+
+.typographyTitle.fontDisplay,
+.typeDesc.fontDisplay {
+  font-family: var(--fontDisplay);
+  font-weight: var(--weightMedium);
+}
+.typographyTitle.fontMono,
+.typeDesc.fontMono {
+  font-family: var(--fontMono);
+}
+.typeList .typeDesc {
+  line-height: var(--leadingHeading);
+}

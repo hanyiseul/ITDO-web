@@ -1,0 +1,6 @@
+.radiusBox {
+  flex: 0 0 160px;
+  height: 80px;
+  border: 1px solid var(--colorAccent);
+  background: var(--colorAccentSoft);
+}

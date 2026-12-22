@@ -1,0 +1,18 @@
+.shadowBox {
+  flex: 1 1 240px;
+  padding: var(--space20);
+  border: 1px solid var(--colorBorder);
+  border-radius: var(--radiusMd);
+}
+.shadowInfo {
+  display: flex;
+  flex-direction: column;
+}
+.shadowInfo strong {
+  font-size: var(--size17);
+}
+.shadowInfo span {
+  margin-top: var(--space12);
+  color: var(--colorTextMuted);
+  font-size: var(--size15);
+}
