@@ -56,7 +56,7 @@ public class InquiryServiceTest {
                     return savedInquiry;
                 });
 
-        Long inquiryId = inquiryService.create(request);
+        Long inquiryId = inquiryService.create(request, null);
 
         assertEquals(12L, inquiryId);
 
@@ -76,7 +76,7 @@ public class InquiryServiceTest {
 
         BusinessException exception = assertThrows(
                 BusinessException.class,
-                () -> inquiryService.create(request)
+                () -> inquiryService.create(request, null)
         );
 
         assertEquals(ErrorCode.VALIDATION_ERROR, exception.getErrorCode());
