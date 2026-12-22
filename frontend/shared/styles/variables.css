@@ -1,69 +1,79 @@
 :root {
-  /* Color: neutral */
-  --neutral1000: #050505;
-  --neutral950: #0B0B0B;
-  --neutral925: #0E0E0E;
-  --neutral900: #111111;
-  --neutral850: #1E1E1E;
-  --neutral800: #232323;
-  --neutral750: #2A2A2A;
-  --neutral700: #333333;
-  --neutral650: #3A3A3A;
-  --neutral600: #4A4A4A;
-  --neutral500: #6E6E6E;
-  --neutral450: #8A8A87;
-  --neutral400: #A3A3A0;
-  --neutral300: #CFCFCB;
-  --neutral200: #D6D6D2;
-  --neutral150: #E4E4E0;
-  --neutral50: #F5F5F3;
-  --white: #FFFFFF;
+  /* ---- Color · Neutral (black → white) ---- */
+  --neutral1000: #050505;   /* 페이지 바탕 */
+  --neutral950: #0B0B0B;   /* 섹션 바탕 (한 단계 밝음) · 패널 */
+  --neutral925: #0E0E0E;   /* 입력창 · 아코디언 */
+  --neutral900: #111111;   /* 카드 · 플로팅 카드 */
+  --neutral850: #1E1E1E;   /* 카드 안 블록 */
+  --neutral800: #232323;   /* 구분선 */
+  --neutral750: #2A2A2A;   /* 카드 · 패널 테두리 */
+  --neutral700: #333333;   /* 칩 · 태그 테두리 */
+  --neutral650: #3A3A3A;   /* 고스트 버튼 테두리 · 비활성 노드 */
+  --neutral600: #4A4A4A;   /* 외곽선 글자(stroke) */
+  --neutral500: #6E6E6E;   /* 흐린 텍스트 (큰 글자 · 장식용) */
+  --neutral450: #8A8A87;   /* 비활성 탭 */
+  --neutral400: #A3A3A0;   /* 보조 텍스트 · 라벨 */
+  --neutral300: #CFCFCB;   /* 코드 텍스트 */
+  --neutral200: #D6D6D2;   /* 본문 */
+  --neutral150: #E4E4E0;   /* 강조 본문 */
+  --neutral50: #F5F5F3;   /* 기본 텍스트 · 흰색 */
+  --white: #FFFFFF;   /* 링크 hover */
 
-  /* Color: brand & status */
-  --orange500: #FF6A13;
-  --orangeA10: rgba(255, 106, 19, 0.10);
-  --orangeA18: rgba(255, 106, 19, 0.18);
-  --orangeA20: rgba(255, 106, 19, 0.20);
-  --green400: #9BE15D;
-  --danger: #F04452;
-  --dangerHover: #EF2A3A;
-  --dangerSoft: #351719;
-  --warning: #FFB454;
-  --warningSoft: #332313;
-  --info: #8AB4F8;
-  --infoSoft: #17263A;
+  /* ---- Color · Brand ---- */
+  --orange500: #FF6A13;   /* 포인트 컬러 */
+  --orangeA10: rgba(255, 106, 19, 0.10);  /* 추천 카드 배경 그라데이션 */
+  --orangeA18: rgba(255, 106, 19, 0.18);  /* 활성 노드 링 */
+  --orangeA20: rgba(255, 106, 19, 0.20);  /* 지도 핀 링 */
 
-  /* Color: semantic */
-  --bg: var(--neutral1000);
-  --bgRaised: var(--neutral950);
-  --surface: var(--neutral900);
-  --surfaceInput: var(--neutral925);
-  --surfaceInset: var(--neutral850);
-  --surfaceInverse: var(--neutral50);
-  --text: var(--neutral50);
-  --textStrong: var(--neutral150);
-  --textBody: var(--neutral200);
-  --textMuted: var(--neutral400);
-  --textSubtle: var(--neutral450);
-  --textDim: var(--neutral500);
-  --textCode: var(--neutral300);
-  --textInverse: var(--neutral1000);
-  --textStroke: var(--neutral600);
-  --divider: var(--neutral800);
-  --border: var(--neutral750);
-  --borderControl: var(--neutral700);
-  --borderStrong: var(--neutral650);
-  --borderFocus: var(--orange500);
-  --accent: var(--orange500);
-  --accentHover: #FF7A2E;
-  --accentSoft: var(--orangeA10);
-  --onAccent: var(--neutral1000);
-  --success: var(--green400);
-  --successSoft: #202D16;
-  --onSuccess: var(--neutral1000);
-  --onDanger: var(--white);
-  --onWarning: var(--neutral1000);
-  --onInfo: var(--neutral1000);
+  /* ---- Color · Status (장식용) ---- */
+  --green400: #9BE15D;   /* 터미널 ok · live */
+
+  /* ---- Surface ---- */
+  --colorBg: var(--neutral1000);
+  --colorBgRaised: var(--neutral950);
+  --colorSurface: var(--neutral900);
+  --colorSurfaceInput: var(--neutral925);
+  --colorSurfaceInset: var(--neutral850);
+  --colorSurfaceInverse: var(--neutral50);
+
+  /* ---- Text ---- */
+  --colorText: var(--neutral50);
+  --colorTextStrong: var(--neutral150);
+  --colorTextBody: var(--neutral200);
+  --colorTextMuted: var(--neutral400);
+  --colorTextSubtle: var(--neutral450);
+  --colorTextDim: var(--neutral500);
+  --colorTextCode: var(--neutral300);
+  --colorTextInverse: var(--neutral1000);
+  --colorTextStroke: var(--neutral600);
+
+  /* ---- Border ---- */
+  --colorDivider: var(--neutral800);
+  --colorBorder: var(--neutral750);
+  --colorBorderControl: var(--neutral700);
+  --colorBorderStrong: var(--neutral650);
+  --colorBorderFocus: var(--orange500);
+
+  /* ---- Brand ---- */
+  --colorAccent: var(--orange500);
+  --colorOnAccent: var(--neutral1000);
+  --colorAccentSoft: var(--orangeA10);
+  --colorSuccess: var(--green400);
+
+  /* ---- Status ---- */
+  --colorAccentHover: #FF7A2E;
+  --colorSuccessSoft: #202D16;
+  --colorOnSuccess: var(--neutral1000);
+  --colorDanger: #F04452;
+  --colorDangerHover: #EF2A3A;
+  --colorDangerSoft: #351719;
+  --colorOnDanger: var(--white);
+  --colorWarning: #FFB454;
+  --colorWarningSoft: #332313;
+  --colorOnWarning: var(--neutral1000);
+  --colorInfo: #8AB4F8;
+  --colorInfoSoft: #17263A;
+  --colorOnInfo: var(--neutral1000);
 
   /* Font family */
   --fontDisplay: "Space Grotesk", "Pretendard", system-ui, sans-serif;
@@ -78,15 +88,6 @@
   --weightExtrabold: 800;
 
   /* Font size */
-  --size2xs: 11.5px;
-  --sizeXs: 12px;
-  --sizeSm: 14px;
-  --sizeMd: 16px;
-  --sizeLg: 18px;
-  --sizeXl: 20px;
-  --size2xl: 24px;
-  --size3xl: 30px;
-  --size4xl: 36px;
   --size11: 11.5px;
   --size12: 12px;
   --size13: 13px;
@@ -99,6 +100,8 @@
   --size22: 22px;
   --size24: 24px;
   --size26: 26px;
+  --size30: 30px;
+  --size36: 36px;
   --size40: 40px;
   --size48: 48px;
   --size56: 56px;
@@ -131,44 +134,32 @@
   --trackingLabel: 0.08em;
 
   /* Spacing */
-  --space2xs: 4px;
-  --spaceXs: 6px;
-  --spaceSm: 8px;
-  --spaceMd: 12px;
-  --spaceLg: 16px;
-  --spaceXl: 20px;
-  --space2xl: 24px;
-  --space3xl: 32px;
-  --space4xl: 40px;
-  --space5xl: 48px;
-  --space6xl: 64px;
-  --space7xl: 80px;
-  --space8xl: 96px;
-  --space1: 4px;
-  --space2: 8px;
-  --space2Half: 10px;
-  --space3: 12px;
-  --space3Half: 14px;
-  --space4: 16px;
-  --space4Half: 18px;
-  --space5: 20px;
-  --space5Half: 22px;
-  --space6: 24px;
-  --space6Half: 26px;
-  --space7: 28px;
-  --space8: 32px;
-  --space9: 36px;
-  --space10: 40px;
-  --space12: 48px;
-  --space14: 56px;
-  --space16: 64px;
-  --space18: 72px;
-  --space20: 80px;
-  --space24: 96px;
-  --space30: 120px;
-  --space35: 140px;
-  --space40: 160px;
-  --space45: 180px;
+  --space4: 4px;
+  --space6: 6px;
+  --space8: 8px;
+  --space10: 10px;
+  --space12: 12px;
+  --space14: 14px;
+  --space16: 16px;
+  --space18: 18px;
+  --space20: 20px;
+  --space22: 22px;
+  --space24: 24px;
+  --space26: 26px;
+  --space28: 28px;
+  --space32: 32px;
+  --space36: 36px;
+  --space40: 40px;
+  --space48: 48px;
+  --space56: 56px;
+  --space64: 64px;
+  --space72: 72px;
+  --space80: 80px;
+  --space96: 96px;
+  --space120: 120px;
+  --space140: 140px;
+  --space160: 160px;
+  --space180: 180px;
 
   /* Radius, border, shadow */
   --radiusXs: 3px;
@@ -227,78 +218,24 @@
 
   /* Layout */
   --containerMax: 1440px;
-  --containerGutter: var(--space10);
-  --sectionPadSm: var(--space30);
-  --sectionPadMd: var(--space35);
-  --sectionPad: var(--space40);
-  --sectionPadLg: var(--space45);
-  --sectionGap: var(--space14);
+  --containerGutter: var(--space40);
+  --sectionPadSm: var(--space120);
+  --sectionPadMd: var(--space140);
+  --sectionPad: var(--space160);
+  --sectionPadLg: var(--space180);
+  --sectionGap: var(--space56);
   --gridBgSize: 80px;
   --controlHeight: 44px;
   --buttonHeight: 52px;
   --inputHeight: 52px;
   --rowHeight: 96px;
-
-  /* Component states */
-  --btnAccentBg: var(--accent);
-  --btnAccentHover: var(--accentHover);
-  --btnAccentText: var(--onAccent);
-  --btnSecondaryBg: var(--surfaceInset);
-  --btnSecondaryText: var(--textBody);
-  --btnDisabledBg: var(--neutral800);
-  --btnDisabledText: var(--textDim);
-  --inputBorder: var(--border);
-  --inputFocusBorder: var(--borderFocus);
-  --inputBg: var(--surfaceInput);
-  --inputPlaceholder: var(--textMuted);
-  --inputText: var(--text);
-  --uploadQueuedText: var(--textBody);
-  --uploadQueuedBg: var(--bgRaised);
-  --uploadQueuedBorder: var(--border);
-  --uploadingText: var(--accent);
-  --uploadingBg: var(--accentSoft);
-  --uploadingBorder: var(--accent);
-  --uploadSuccessText: var(--success);
-  --uploadSuccessBg: var(--successSoft);
-  --uploadSuccessBorder: var(--success);
-  --uploadErrorText: var(--danger);
-  --uploadErrorBg: var(--dangerSoft);
-  --uploadErrorBorder: var(--danger);
-  --uploadCanceledText: var(--textDim);
-  --uploadCanceledBg: var(--bgRaised);
-  --uploadCanceledBorder: var(--border);
-  --uploadDropBg: var(--surface);
-  --uploadDropHoverBg: var(--accentSoft);
-  --uploadDropBorder: var(--border);
-  --uploadDropHoverBorder: var(--accent);
-  --uploadItemBg: var(--surface);
-  --uploadItemBorder: var(--border);
-  --uploadItemHoverBg: var(--bgRaised);
-  --uploadActionText: var(--textMuted);
-  --uploadActionHover: var(--text);
-  --uploadCancelText: var(--textBody);
-  --uploadCancelHover: var(--danger);
-  --uploadRetryText: var(--accent);
-  --uploadRetryHover: var(--accentHover);
-  --progressTrack: var(--neutral800);
-  --progressFill: var(--accent);
-  --progressSuccess: var(--success);
-  --progressError: var(--danger);
-  --progressHeight: 6px;
-
-  /* Chart */
-  --chart1: var(--accent);
-  --chart2: var(--danger);
-  --chart3: var(--success);
-  --chart4: var(--warning);
-  --chart5: #A78BFA;
 }
 
 @media (max-width: 1024px) {
   :root {
-    --containerGutter: var(--space8);
-    --sectionPad: var(--space30);
-    --sectionPadLg: var(--space35);
+    --containerGutter: var(--space32);
+    --sectionPad: var(--space120);
+    --sectionPadLg: var(--space140);
   }
 }
 
@@ -315,12 +252,12 @@
     --textH4: 28px;
     --textTitleLg: 22px;
     --textTitle: 19px;
-    --containerGutter: var(--space5);
-    --sectionPadSm: var(--space18);
-    --sectionPadMd: var(--space20);
-    --sectionPad: var(--space24);
-    --sectionPadLg: var(--space30);
-    --sectionGap: var(--space8);
+    --containerGutter: var(--space20);
+    --sectionPadSm: var(--space72);
+    --sectionPadMd: var(--space80);
+    --sectionPad: var(--space96);
+    --sectionPadLg: var(--space120);
+    --sectionGap: var(--space32);
     --rowHeight: 76px;
   }
 }

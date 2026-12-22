@@ -16,10 +16,10 @@ html {
 
 body {
   min-height: 100vh;
-  line-height: 1.5;
+  line-height: var(--leadingRelaxed);
   font-family: var(--fontBody);
-  color: var(--text);
-  background-color: var(--bg);
+  color: var(--colorText);
+  background-color: var(--colorBg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -96,7 +96,7 @@ input:focus-visible,
 select:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  border: 1px solid var(--borderFocus);
+  border: 1px solid var(--colorBorderFocus);
 }
 
 fieldset {
