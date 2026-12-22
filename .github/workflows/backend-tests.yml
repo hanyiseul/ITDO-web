@@ -51,3 +51,4 @@ jobs:
           ITDO_DB_USERNAME: itdo
           ITDO_DB_PASSWORD: itdo1234
           ITDO_CORS_ORIGINS: http://localhost:3000
+          ITDO_UPLOAD_DIR: /tmp/itdo-uploads
