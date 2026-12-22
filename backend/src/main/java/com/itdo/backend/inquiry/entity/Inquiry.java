@@ -171,4 +171,18 @@ public class Inquiry {
         this.referenceUrl = referenceUrl;
         this.privacyAgreedAt = privacyAgreedAt;
     }
+
+    // 업로드 된 파일 정보
+    public void attachFile(
+            String path,
+            String originalName,
+            String contentType,
+            long size
+
+    ) {
+        this.attachmentPath = path;
+        this.attachmentOriginalName = originalName;
+        this.attachmentContentType = contentType;
+        this.attachmentSize = size;
+    }
 }
