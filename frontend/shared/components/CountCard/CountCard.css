@@ -1,30 +1,30 @@
 .cardList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: var(--spaceMd);
+  gap: var(--space12);
 }
 .cardList.columns2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .countCard {
-  background: var(--surface);
+  background: var(--colorSurface);
 }
 .countCard .cardTitle {
   color: var(--neutral500);
-  font-size: var(--size2xs);
+  font-size: var(--size11);
 }
 .countCard .count {
-  margin-top: var(--space2xs);
-  font-size: var(--size2xl);
+  margin-top: var(--space4);
+  font-size: var(--size24);
   font-weight: var(--weightBold);
   line-height: var(--leadingMd);
   letter-spacing: var(--trackingTight);
 }
 .countCard .desc {
   display: block;
-  margin-top: var(--space2xs);
+  margin-top: var(--space4);
   color: var(--neutral500);
-  font-size: var(--size2xs);
+  font-size: var(--size11);
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;

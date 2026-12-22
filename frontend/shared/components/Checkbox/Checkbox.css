@@ -1,23 +1,23 @@
 .checkbox {
   display: flex;
   align-items: center;
-  gap: var(--spaceSm);
+  gap: var(--space12);
 }
 .checkbox .inputChk {
   appearance: none;
   position: relative;
-  width: 16px;
-  height: 16px;
-  border: 1px solid var(--neutral800);
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--colorBorderControl);
   border-radius: var(--radiusSm);
-  background-color: var(--surfaceInput);
+  background-color: var(--colorSurfaceInput);
   cursor: pointer;
   flex-shrink: 0;
   transition: var(--transitionFast);
 }
 .checkbox .inputChk:checked  {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--colorAccent);
+  border-color: var(--colorAccent);
 }
 .checkbox .inputChk:checked::after {
   content: "";
@@ -25,25 +25,25 @@
   left: -1px;
   top: -1px;
   display: block;
-  width: 16px;
-  height: 16px;
-  background: url("/icons/icon_check.svg") no-repeat center center / 12px;
+  width: 22px;
+  height: 22px;
+  background: url("/icons/icon_check.svg") no-repeat center center / 18px;
 }
 .checkbox .inputChk:focus-visible {
-  outline: 2px solid var(--accentHover);
-  outline-offset: 1px;
+  outline: 2px solid var(--colorBorderFocus);
+  outline-offset: 3px;
 }
 .checkbox .inputChk:disabled {
-  border-color: var(--neutral800);
+  border-color: var(--colorBorderControl);
   opacity: 0.5;
   cursor: not-allowed;
 }
 .checkbox .inputChk:checked:disabled {
-  border-color: var(--accent);
+  border-color: var(--colorAccent);
   opacity: 0.5;
 }
 .checkbox label {
-  font-size: var(--sizeSm);
-  font-weight: var(--weightMedium);
-  line-height: var(--leadingMd);
+  font-size: var(--textBodySm);
+  font-weight: var(--weightRegular);
+  line-height: var(--leadingNormal);
 }

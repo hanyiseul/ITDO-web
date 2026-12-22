@@ -1,7 +1,7 @@
 .cardList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: var(--spaceMd);
+  gap: var(--space12);
 }
 .cardList.columns2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -12,7 +12,7 @@
   align-items: center;
   width: 40px;
   height: 40px;
-  background: var(--accentSoft);
+  background: var(--colorAccentSoft);
   border-radius: var(--radiusXl);
 }
 .featureCard .icon img{
@@ -20,31 +20,31 @@
   height: 20px;
 }
 .featureCard .cardTitle {
-  margin-top: var(--spaceLg);
-  font-size: var(--sizeMd);
+  margin-top: var(--space16);
+  font-size: var(--size16);
   font-weight: var(--weightSemibold);
   line-height: var(--leadingMd);
 }
 .featureCard .desc {
   display: block;
-  margin-top: var(--space2xs);
+  margin-top: var(--space4);
   color: var(--neutral500);
-  font-size: var(--size2xs);
+  font-size: var(--size11);
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
 }
 .featureCard .linkText {
   display: block;
-  margin-top: var(--spaceMd);
-  color: var(--accent);
-  font-size: var(--sizeXs);
+  margin-top: var(--space12);
+  color: var(--colorAccent);
+  font-size: var(--size12);
   font-weight: var(--weightSemibold);
 }
 .featureCard .linkText:after {
   content: "";
   display: inline-block;
-  margin-left: var(--space2xs);
+  margin-left: var(--space4);
   width: 14px;
   height: 14px;
   background: url("/icons/icon_arrow_blue.png") no-repeat center / 14px 14px;

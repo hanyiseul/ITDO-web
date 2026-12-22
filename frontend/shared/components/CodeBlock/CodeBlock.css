@@ -2,18 +2,18 @@
   max-width: 100%;
   overflow: hidden;
   border-radius: var(--radiusXl);
-  background: var(--surfaceInset);
+  background: var(--colorSurfaceInset);
 }
 .codeBlock_header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spaceSm) var(--spaceLg);
-  border-bottom: 1px solid var(--border);
+  padding: var(--space8) var(--space16);
+  border-bottom: 1px solid var(--colorBorder);
 }
 .codeLang {
-  color: var(--text);
-  font-size: var(--sizeSm);
+  color: var(--colorText);
+  font-size: var(--size14);
   font-weight: var(--weightRegular);
   letter-spacing: 0.55px;
   opacity: 0.4;
@@ -24,10 +24,10 @@
   background: url("/icons/icon_copy.png") no-repeat center / 12px;
 }
 .codeArea {
-  color: var(--text);
-  font-size: var(--sizeSm);
+  color: var(--colorText);
+  font-size: var(--size14);
   opacity: 0.8;
-  padding: var(--spaceLg);
+  padding: var(--space16);
   overflow-x: auto;
   white-space: pre;
 }

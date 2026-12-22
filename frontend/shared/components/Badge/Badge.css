@@ -1,13 +1,35 @@
 .badge {
   display: inline-block;
-  margin-bottom: var(--spaceLg);
-  padding: var(--space2xs) var(--spaceMd) 2px;
-  border-radius: var(--radiusFull);
-  font-size: var(--size2xs);
-  font-weight: var(--weightSemibold);
-  line-height: 1;
+  padding: var(--space6) var(--space10);
+  border: 1px solid var(--colorBorderControl);
+  border-radius: var(--radiusSm);
+  color: var(--colorText);
+  font-family: var(--fontMono);
+  font-size: var(--textLabel);
+  font-weight: var(--weightRegular);
+  line-height: var(--leadingSm);
+}
+.badge.badge_primary {
+  color: var(--colorOnAccent);
+  border-color: var(--colorAccent);
+  background-color: var(--colorAccent);
+}
+.badge.badge_success {
+  color: var(--colorSuccess);
+  border-color: var(--colorSuccess);
+  background-color: var(--colorSuccessSoft);
+}
+.badge.badge_warning {
+  color: var(--colorWarning);
+  border-color: var(--colorWarning);
+  background-color: var(--colorWarningSoft);
+}
+.badge.badge_error {
+  color: var(--colorDanger);
+  border-color: var(--colorDanger);
+  background-color: var(--colorDangerSoft);
 }
 .badge.badge_white {
-  background-color: var(--surface);
-  color: var(--accent);
+  background-color: var(--colorSurface);
+  color: var(--colorAccent);
 }

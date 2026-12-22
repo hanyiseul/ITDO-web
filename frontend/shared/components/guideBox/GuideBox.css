@@ -1,8 +1,8 @@
 .guideBox {
-  margin-top: var(--space2xl);
+  margin-top: var(--space24);
   border: 1px solid var(--neutral800);
   border-radius: var(--radiusXl);
-  background: var(--surface);
+  background: var(--colorSurface);
   overflow: hidden;
 }
 
@@ -10,31 +10,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spaceMd) var(--space2xl);
-  background: var(--bgRaised);
+  padding: var(--space12) var(--space24);
+  background: var(--colorBgRaised);
 }
 
 .guideBox .boxHeader .boxTitle {
-  font-size: var(--sizeSm);
+  font-size: var(--size14);
   font-weight: var(--weightSemibold);
 }
 
 .guideBox .boxHeader .boxDesc {
   color: var(--neutral500);
-  font-size: var(--sizeXs);
+  font-size: var(--size12);
 }
 
 .guideBox .boxHeader button {
   color: var(--neutral500);
-  font-size: var(--sizeXs);
+  font-size: var(--size12);
 }
 
 .guideBox .sample {
   display: flex;
   /* align-items: center; */
-  gap: var(--spaceMd);
+  gap: var(--space12);
   flex-wrap: wrap;
-  padding: var(--space2xl);
+  padding: var(--space24);
   border-top: 1px solid var(--neutral800);
 }
 .guideBox .sample .typeList {
@@ -46,8 +46,8 @@
   display: flex;
   align-items: center;    
   justify-content: space-around;
-  gap: var(--spaceLg);
-  padding: var(--spaceLg) var(--spaceXl);
+  gap: var(--space16);
+  padding: var(--space16) var(--space20);
 }
 .guideBox .sample .typeList li + li {
   border-top: 1px solid var(--neutral800);
@@ -55,28 +55,28 @@
 .guideBox .sample .typeList .typeTitle {
   width: 100px;
   flex: 0 0 auto;
-  font-size: var(--sizeSm);
+  font-size: var(--size14);
   font-weight: var(--weightSemibold);
 }
 .guideBox .sample .typeList .titleDesc {
   color: var(--neutral500);
-  font-size: var(--size2xs);
+  font-size: var(--size11);
   font-weight: var(--weightRegular);
 
 }
 .guideBox .sample .typeList .typeDesc {
   width: 100%;
-  font-size: var(--size2xs);
+  font-size: var(--size11);
 }
 .guideBox .sample .typeList .typeInfo {
   flex: 0 0 auto;
   color: var(--neutral500);
-  font-size: var(--size2xs);
+  font-size: var(--size11);
   font-weight: var(--weightRegular);
 }
 .guideBox .code {
   max-height: 0;
-  padding: 0 var(--space2xl);
+  padding: 0 var(--space24);
   opacity: 0;
   overflow: hidden;
   border-top: 1px solid transparent;
@@ -90,7 +90,7 @@
 
 .guideBox.isOpen .code.codeOpen {
   max-height: 2000px;
-  padding: var(--space2xl);
+  padding: var(--space24);
   border-top-color: var(--neutral800);
   opacity: 1;
 }

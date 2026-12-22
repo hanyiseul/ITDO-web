@@ -12,13 +12,13 @@
   transform: translateX(50%);
 }
 .toast {
-  color: var(--onAccent);
-  font-size: var(--sizeSm);
-  padding: var(--spaceSm) var(--spaceMd);
+  color: var(--colorOnAccent);
+  font-size: var(--size14);
+  padding: var(--space8) var(--space12);
   border-radius: var(--radiusMd);
-  background: var(--accent);
-  /* background: color-mix(in srgb, var(--infoSoft) 70%, transparent); */
-  box-shadow: var(--shadowLg);
+  background: var(--colorAccent);
+  /* background: color-mix(in srgb, var(--colorInfoSoft) 70%, transparent); */
+  box-shadow: var(--shadowFab);
   transition: var(--transitionFast);
   animation: toastIn 0.3s ease forwards;
 }
