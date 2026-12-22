@@ -9,64 +9,56 @@ export type SidebarMenuItem = {
   path: string;
 };
 
-export const menuList = [
+export const menuList: MenuItem[] = [
   {
     label: "오버뷰",
-    path: "/overview",
+    path: "/guide",
     section: "overview",
   },
   {
+    label: "만들 것",
+    path: "/guide/plan/page",
+    section: "plan",
+  },
+  {
     label: "디자인 토큰",
-    path: "/token/color",
+    path: "/guide/token/color",
     section: "color",
   },
   {
     label: "컴포넌트",
-    path: "/component/button",
+    path: "/guide/component/button",
     section: "component",
-  },
-  {
-    label: "패턴",
-    path: "/login",
-    section: "pattern",
   },
 ];
 
-export const sidebarMenus: Record<string, SidebarMenuItem[]>  = {
+export const sidebarMenus: Record<string, SidebarMenuItem[]> = {
   overview: [
-    { label: "소개", path: "/overview" },
-    { label: "설계 원칙", path: "/overview/principles" },
-    { label: "설치 · 사용", path: "/overview/setting" },
+    { label: "소개", path: "/guide" },
+  ],
+
+  plan: [
+    { label: "페이지", path: "/guide/plan/page" },
+    { label: "컴포넌트", path: "/guide/plan/component" },
   ],
 
   color: [
-    { label: "Color", path: "/token/color" },
-    { label: "Typography", path: "/token/typography" },
-    { label: "Spacing", path: "/token/spacing" },
-    { label: "Radius", path: "/token/radius" },
-    { label: "Shadow", path: "/token/shadow" },
+    { label: "Color", path: "/guide/token/color" },
+    { label: "Typography", path: "/guide/token/typography" },
+    { label: "Spacing", path: "/guide/token/spacing" },
+    { label: "Radius", path: "/guide/token/radius" },
+    { label: "Shadow", path: "/guide/token/shadow" },
   ],
 
   component: [
-    { label: "Button", path: "/component/button" },
-    { label: "TextField", path: "/component/textField" },
-    { label: "Checkbox", path: "/component/checkbox" },
-    { label: "FileUploader", path: "/file-uploader" },
-  ],
-
-  pattern: [
-    { label: "Login", path: "/login" },
-    { label: "Form", path: "/form" },
+    { label: "Button", path: "/guide/component/button" },
+    { label: "TextField", path: "/guide/component/textField" },
+    { label: "Checkbox", path: "/guide/component/checkbox" },
+    { label: "Radio", path: "/guide/component/radio" },
+    { label: "FileUploader", path: "/guide/component/fileUploader" },
+    { label: "Badge", path: "/guide/component/badge" },
+    { label: "Card", path: "/guide/component/card" },
+    { label: "Title", path: "/guide/component/title" },
+    { label: "Toast", path: "/guide/component/toast" },
   ],
 };
-
-const getSection = (path: string): string => {
-  const section = Object.keys(sidebarMenus).find((key) =>
-    sidebarMenus[key].some((item) => path === item.path || path.startsWith(`${item.path}/`))
-  );
-  return section ?? "overview";
-};
-
-export const getCurrentPath = (path: string): string => getSection(path);
-
-export const getSidebarMenu = (path: string): SidebarMenuItem[] => sidebarMenus[getSection(path)];

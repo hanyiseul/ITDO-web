@@ -1,0 +1,23 @@
+.overviewBox {
+  padding: var(--space40);
+  color: var(--colorOnAccent);
+  border-radius: var(--radiusXl);
+  background: var(--colorAccent);
+}
+.overviewBox .badge.badge_primary {
+  color: var(--colorOnAccent);
+  border-color: var(--colorOnAccent);
+}
+.overviewBox .title {
+  margin-top: var(--space16);
+  font-family: var(--fontDisplay);
+  font-size: var(--size48);
+  font-weight: var(--weightMedium);
+  line-height: var(--leadingHeading);
+  letter-spacing: var(--trackingH3);
+}
+.overviewBox .desc {
+  display: block;
+  margin-top: var(--space12);
+  font-size: var(--size18);
+}

@@ -1,0 +1,166 @@
+/* Layout */
+.guideLayout {
+  display: flex;
+  min-height: 100vh;
+}
+.guideMain {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space48) var(--space48) var(--space96);
+}
+
+/* Nav */
+.guideNav {
+  position: sticky;
+  top: 0;
+  flex: 0 0 248px;
+  height: 100vh;
+  padding: var(--space32) var(--space24);
+  border-right: 1px solid var(--colorDivider);
+  background: var(--colorBgRaised);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.guideLogo {
+  white-space: nowrap;
+  font-family: var(--fontDisplay);
+  font-size: var(--size20);
+  font-weight: var(--weightSemibold);
+}
+.guideMenu {
+  margin-top: var(--space24);
+}
+.guideMenuTitle {
+  margin-bottom: var(--space4);
+  color: var(--colorTextMuted);
+  font-size: var(--size14);
+}
+.guideMenuList a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--colorTextBody);
+  font-size: var(--size17);
+}
+.guideMenuList a:hover {
+  color: var(--white);
+}
+.guideMenuList li.active a {
+  color: var(--colorAccent);
+  font-weight: var(--weightSemibold);
+}
+
+/* Title */
+.guideMain .titleWrap .title {
+  font-size: var(--size56);
+  line-height: var(--leadingHeading);
+}
+.guideMain .titleWrap .desc {
+  display: block;
+  margin-top: var(--space12);
+  color: var(--colorTextBody);
+  font-size: var(--size18);
+}
+
+/* GuideBox */
+.guideMain .guideBox {
+  margin-top: var(--space32);
+}
+.guideMain .guideBox .boxHeader {
+  padding: var(--space16) var(--space24);
+}
+.guideMain .guideBox .boxHeader .boxTitle {
+  font-size: var(--size20);
+}
+.guideMain .guideBox .boxHeader .boxDesc,
+.guideMain .guideBox .boxHeader button {
+  color: var(--colorTextMuted);
+  font-size: var(--size16);
+}
+.guideMain .guideBox .boxHeader button {
+  flex: 0 0 auto;
+  min-height: var(--controlHeight);
+}
+.guideMain .guideBox .sample {
+  gap: var(--space16);
+}
+.guideMain .guideBox .sample .typeList li {
+  padding: var(--space20) var(--space24);
+}
+.guideMain .guideBox .sample .typeList .typeTitle {
+  width: 130px;
+  font-size: var(--size17);
+}
+.guideMain .guideBox .sample .typeList .typeDesc {
+  font-size: var(--size16);
+}
+.guideMain .guideBox .sample .typeList .titleDesc,
+.guideMain .guideBox .sample .typeList .typeInfo {
+  color: var(--colorTextMuted);
+  font-size: var(--size15);
+}
+.guideMain .codeLang,
+.guideMain .codeArea {
+  font-size: var(--size16);
+}
+.guideMain .card .cardTitle {
+  font-size: var(--size20);
+}
+.guideMain .card .desc,
+.guideMain .card .linkText {
+  color: var(--colorTextMuted);
+  font-size: var(--size16);
+  white-space: normal;
+}
+.guideMain .card .linkText {
+  color: var(--colorAccent);
+}
+.guideMain .countCard .cardTitle {
+  color: var(--colorTextMuted);
+  font-size: var(--size16);
+}
+.guideMain .countCard .count {
+  font-size: var(--size40);
+}
+
+/* Field */
+.guideMain .fieldList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space24);
+  width: 100%;
+  align-items: start;
+}
+.guideMain .fieldList .input {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .guideLayout {
+    display: block;
+  }
+  .guideMain {
+    padding: var(--space32) var(--space20) var(--space64);
+  }
+  .guideMain .titleWrap .title {
+    font-size: var(--size40);
+  }
+  .guideNav {
+    position: static;
+    height: auto;
+    padding: var(--space20);
+    border-right: 0;
+    border-bottom: 1px solid var(--colorDivider);
+  }
+  .guideMenu {
+    margin-top: var(--space16);
+  }
+  .guideMenuList {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space20);
+  }
+  .guideMain .guideBox .sample .typeList li {
+    flex-wrap: wrap;
+  }
+}
