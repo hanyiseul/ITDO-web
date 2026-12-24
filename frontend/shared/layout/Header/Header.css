@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space20) var(--space40);
+}
+.header .menuList {
+  display: flex;
+  align-items: center;
+  gap: var(--space32);
+}
+.header .menuList .menuLink {
+  display: inline-block;
+  color: var(--neutral50);
+  font-size: var(--size15);
+  padding: var(--space12) 0;
+}
+.header .menuList .menuLink:hover {
+  color: var(--orange500);
+}
+.header .menuList .menuBtn {
+  padding: var(--space12) var(--space18);
+  color: var(--neutral1000);
+  font-weight: var(--weightSemibold);
+  border-radius: var(--radiusMd);
+  background-color: var(--orange500);
+}
+.header .menuList .menuBtn:hover {
+  color: var(--colorSuccessSoft);
+  background-color: var(--colorAccentHover);
+}
