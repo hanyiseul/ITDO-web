@@ -2,7 +2,7 @@ import CountCard from "@/shared/components/CountCard/CountCard";
 import "./overview.css";
 import Badge from "@/shared/components/Badge/Badge";
 import FeatureCard from "@/shared/components/FeatureCard/FeatureCard";
-import { menuList } from "@/shared/constants/navigation";
+import { menuList } from "@/app/guide/constants/navigation";
 
 export default function Overview() {
   const countDatas = [

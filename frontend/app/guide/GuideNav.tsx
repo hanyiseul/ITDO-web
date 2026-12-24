@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { menuList, sidebarMenus } from "@/shared/constants/navigation";
+import { menuList, sidebarMenus } from "@/app/guide/constants/navigation";
 import Link from "next/link";
 
 const GuideNav = () => {
