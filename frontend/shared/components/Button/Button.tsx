@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState, type ButtonHTMLAttributes, type MouseEvent } from "react";
 import "./Button.css"
 import Image from "next/image";
