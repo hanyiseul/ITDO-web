@@ -1,0 +1,57 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space48) var(--space40) var(--space32);
+}
+.footer .footerBrand .logo {
+  width: 72px;
+  height: 25px;
+}
+.footer .footerBrand  .logo-text {
+  display: inline-block;
+  margin-top: var(--space10);
+  color: var(--neutral500);
+  font-size: var(--size13);
+  line-height: 1;
+}
+.footer  .menuList {
+  display: flex;
+  align-items: center;
+  gap: var(--space32);
+}
+.footer  .menuList .menuLink {
+  display: inline-block;
+  color: var(--neutral500);
+  font-size: var(--size15);
+  padding: var(--space12) 0;
+}
+.footer  .menuList .menuLink:hover {
+  color: var(--orange500);
+}
+.info span {
+  display: block;
+  color: var(--neutral500);
+  font-size: var(--size12);
+  text-align: right;
+}
+.btn-twinkle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--colorAccent);
+  animation: btnBlink var(--blink) steps(1) infinite;
+}
+
+@keyframes btnBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-floating::before {
+    animation: none;
+  }
+}
