@@ -4,14 +4,16 @@ import { useRef, useState, type ButtonHTMLAttributes, type MouseEvent } from "re
 import "./Button.css"
 import Image from "next/image";
 
-type ButtonProps = Omit<  ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> & {
+type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> & {
   onClick?: (
     event: MouseEvent<HTMLButtonElement>
   ) => void | Promise<unknown>;
+  className?: string;
   icon?: string;
   img?: string;
   text: string;
   variant?: string;
+  floating?: boolean;
   size?: "sm" | "md" | "lg"
 };
 
@@ -25,6 +27,7 @@ const Button = ({
   onClick,
   disabled = false,
   text,
+  floating = false,
   ...props
 }: ButtonProps) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -55,7 +58,7 @@ const Button = ({
     <button
       {...props}
       type={type}
-      className={`button btn-${variant} btn-${size} ${icon ? `btnIcon` : ""} ${className} `}
+      className={`button btn-${variant} btn-${size} ${icon ? `btnIcon` : ""} ${floating ? "btn-floating" : ""} ${className} `}
       disabled={disabled || isLoading}
       onClick={handleClick}
       aria-busy={isLoading}
