@@ -1,0 +1,19 @@
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.contact .titleWrap {
+  width: 55%;
+}
+.contact .contact-info {
+  width: 40%;
+}
+.contact-info .desc {
+  margin-bottom: var(--space24);
+  color: var(--neutral200);
+  font-size: var(--size16);
+}
+.contact .infoList {
+  margin-bottom: var(--space24);
+}
