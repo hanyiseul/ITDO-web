@@ -51,7 +51,7 @@
 }
 
 /* Title */
-.guideMain .titleWrap .title {
+/* .guideMain .titleWrap .title {
   font-size: var(--size56);
   line-height: var(--leadingHeading);
 }
@@ -60,7 +60,7 @@
   margin-top: var(--space12);
   color: var(--colorTextBody);
   font-size: var(--size18);
-}
+} */
 
 /* GuideBox */
 .guideMain .guideBox {
@@ -133,6 +133,13 @@
 }
 .guideMain .fieldList .input {
   width: 100%;
+}
+
+/* Floating */
+.guideMain .floatingSample {
+  width: 100%;
+  height: 160px;
+  transform: translate(0);
 }
 
 @media (max-width: 767px) {

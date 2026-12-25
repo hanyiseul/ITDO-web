@@ -6,9 +6,9 @@ import Title from "@/shared/components/Title/Title"
 import { useMutation } from "@tanstack/react-query"
 
 const Page = () => {
-  const sizeCode = `<Button text="Primary" size="sm" />
-<Button text="Primary" />
-<Button text="Primary" size="lg" />`
+  const sizeCode = `<Button text="Small" size="sm" />
+<Button text="Medium" />
+<Button text="Large" size="lg" />`
 
   const variantsCode = `<Button text="Primary" />
 <Button text="Secondary" variant="secondary" />
@@ -37,6 +37,8 @@ const Page = () => {
 <Button text="다운로드" variant="outline" icon="download" />
 <Button text="공유하기" variant="outline" icon="share" />`
 
+  const floatingCode = `<Button text="floating" variant="light" floating />`
+
   const mutation = useMutation({
     mutationFn: async () => {
       // 3초 동안 가짜 요청 대기
@@ -64,9 +66,9 @@ const Page = () => {
         code={sizeCode}
         collapsible
       >
-        <Button text="Primary" size="sm" />
-        <Button text="Primary" />
-        <Button text="Primary" size="lg" />
+        <Button text="Small" size="sm" />
+        <Button text="Medium" />
+        <Button text="Large" size="lg" />
       </GuideBox>
 
       <GuideBox
@@ -130,6 +132,17 @@ const Page = () => {
         <Button text="삭제" variant="ghost" icon="delete" />
         <Button text="다운로드" variant="outline" icon="download" />
         <Button text="공유하기" variant="outline" icon="share" />
+      </GuideBox>
+
+      <GuideBox
+        title="Floating"
+        desc="화면 오른쪽 아래에 고정됩니다. 여기서는 상자 안에 표시합니다."
+        code={floatingCode}
+        collapsible
+      >
+        <div className="floatingSample">
+          <Button text="floating" variant="light" floating />
+        </div>
       </GuideBox>
     </div>
   )

@@ -52,13 +52,16 @@ export const sidebarMenus: Record<string, SidebarMenuItem[]> = {
 
   component: [
     { label: "Button", path: "/guide/component/button" },
-    { label: "TextField", path: "/guide/component/textField" },
+    { label: "LinkButton", path: "/guide/component/linkButton" },
+    { label: "InputField", path: "/guide/component/textField" },
     { label: "Checkbox", path: "/guide/component/checkbox" },
     { label: "Radio", path: "/guide/component/radio" },
-    { label: "FileUploader", path: "/guide/component/fileUploader" },
     { label: "Badge", path: "/guide/component/badge" },
     { label: "Card", path: "/guide/component/card" },
     { label: "Title", path: "/guide/component/title" },
     { label: "Toast", path: "/guide/component/toast" },
+    { label: "Logo", path: "/guide/component/logo" },
+    { label: "InfoList", path: "/guide/component/infoList" },
+    { label: "FileUploader", path: "/guide/component/fileUploader" },
   ],
 };

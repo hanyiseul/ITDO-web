@@ -18,7 +18,7 @@ const passwordCode = `<InputField type="password" label="비밀번호" placehold
 const page = () => {
   return (<div className="content">
     <Title
-      title="TextField"
+      title="InputField"
       desc="레이블, 도움말, 오류 문구, 앞·뒤 요소를 지원하는 입력 필드입니다."
     />
 
