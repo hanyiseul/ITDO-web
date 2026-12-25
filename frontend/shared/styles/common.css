@@ -31,8 +31,8 @@
 }
 
 main {
-  min-height: calc(100vh - 66px);
-  padding: var(--space32) var(--space32);
+  min-height: calc(100vh - 89.5px - 141px);
+  padding: var(--space32) var(--containerGutter);;
 }
 main section:first-child {
   padding-top: 0;

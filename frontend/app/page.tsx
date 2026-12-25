@@ -1,14 +1,21 @@
-import Logo from "@/shared/components/Logo/Logo";
-import Footer from "@/shared/layout/Footer/Footer";
-import Header from "@/shared/layout/Header/Header";
-import Image from "next/image";
+import Contact from "../shared/components/Contact/Contact";
+import Statement from "./_components/Statement/Statement";
 
 export default function Home() {
   return (
-    <div className="container">
-      <Header />
+    <>
+      <section className="statement">
+        <Statement />
+      </section>
 
-      <Footer />
-    </div>
+      <section className="works">
+        
+      </section>
+
+      <section className="contact">
+        <Contact />
+      </section>
+    </>
   );
 }
+ 
