@@ -1,0 +1,7 @@
+.statement-desc {
+  margin-top: var(--space48);
+  color: var(--neutral200);
+  font-size: var(--size16);
+  line-height: var(--leadingLoose);
+  text-align: right;
+}
