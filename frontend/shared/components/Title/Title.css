@@ -1,16 +1,23 @@
+.titleWrap {
+  width: 100%;
+}
+.titleWrap .descInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--fontMono);
+  color: var(--neutral400);
+  font-size: var(--size13);
+  font-weight: var(--weightRegular);
+  line-height: var(--leadingRelaxed);
+}
+.titleWrap .descInfo + .title {
+  margin-top: var(--space18);
+}
 .titleWrap .title {
   font-family: var(--fontDisplay);
   font-size: var(--textH2);
   font-weight: var(--weightMedium);
   line-height: var(--leadingTight);
   letter-spacing: var(--trackingH2);
-}
-.titleWrap .title + .titleWrap .desc {
-  margin-top: var(--space18);
-}
-.titleWrap .desc {
-  color: var(--colorTextMuted);
-  font-size: var(--size16);
-  font-weight: var(--weightRegular);
-  line-height: var(--leadingRelaxed);
 }
